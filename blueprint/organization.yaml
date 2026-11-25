@@ -1,0 +1,20 @@
+# https://docs.devin.ai/onboard-devin/environment-yaml
+# C3 CLI for syncing C3 packages. Static musl build, so it runs regardless of the VM glibc.
+# Only the linux-x86_64 asset is referenced here; the script stops on any other architecture.
+#
+# Overrides (org secrets or environment variables available to this script):
+#   C3_CLI_URL     tarball URL.   Default: the pinned v0.3.7 release asset below (third-party GitHub repo).
+#   C3_CLI_SHA256  sha256 of that tarball. Default: the checksum of the default asset below.
+# A mirror must serve the byte-identical tarball, or you must set C3_CLI_SHA256 to the mirror's
+# checksum too. The checksum is always verified; the install aborts on mismatch.
+initialize: |
+  set -e
+  trap 'rm -f /tmp/c3.tgz' EXIT
+  [ "$(uname -m)" = "x86_64" ] || { echo "c3 CLI: only linux-x86_64 is configured, got $(uname -m)" >&2; exit 1; }
+  URL="${C3_CLI_URL:-https://raw.githubusercontent.com/C3-CaseySiebel/c3cli-releases/master/releases/v0.3.7/c3cli-linux-x86_64-musl.tar.gz}"
+  SHA="${C3_CLI_SHA256:-efdfce9c523475957ad15ab4fa2b747486e01767bf85a0ee2aa6009c28b22ae3}"
+  curl -fsSL -o /tmp/c3.tgz "$URL"
+  echo "$SHA  /tmp/c3.tgz" | sha256sum -c -
+  sudo tar xzf /tmp/c3.tgz -C /usr/local/bin c3
+  sudo chmod +x /usr/local/bin/c3
+  c3 --version

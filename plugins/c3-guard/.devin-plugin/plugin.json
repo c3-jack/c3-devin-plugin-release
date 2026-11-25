@@ -1,0 +1,1 @@
+{ "name": "c3-guard", "version": "0.2.1", "description": "Grep-before-guessing rule and build/lint gate before PR" }

@@ -1,0 +1,19 @@
+{
+  "name": "c3-team-starter",
+  "version": "0.7.4",
+  "description": "C3 platform coding baseline for Devin: core + path rules, C3 skills, optional guard hook",
+  "requiredPlugins": [
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/c3-jack/c3-devin-plugin-release.git",
+      "path": "plugins/c3-platform"
+    }
+  ],
+  "optionalPlugins": [
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/c3-jack/c3-devin-plugin-release.git",
+      "path": "plugins/c3-guard"
+    }
+  ]
+}
