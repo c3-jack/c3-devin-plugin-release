@@ -1,6 +1,6 @@
 {
   "name": "c3-team-starter",
-  "version": "0.7.5",
+  "version": "0.7.6",
   "description": "C3 platform coding baseline for Devin: core + path rules, C3 skills, optional guard hook",
   "requiredPlugins": [
     {

@@ -1,5 +1,5 @@
 {
   "name": "c3-platform",
-  "version": "0.7.5",
+  "version": "0.7.6",
   "description": "C3 platform setup: core + path-scoped rules, C3 skills (backend, crud, frontend, testing, types, ingestion, sync, verify, snippets)"
 }
